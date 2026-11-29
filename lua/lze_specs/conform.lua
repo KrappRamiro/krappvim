@@ -45,7 +45,7 @@ return {
             jsonc = { "prettier" },
             yaml = { "prettier" },
             markdown = { "prettier" },
-            toml = { "taplo" },
+            toml = { "tombi" },
             sh = { "shfmt" },
             bash = { "shfmt" },
             typst = { "typstyle" },

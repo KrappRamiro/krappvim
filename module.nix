@@ -117,7 +117,7 @@ inputs:
       nixfmt
       stylua
       opentofu
-      taplo # formatter de TOML (tambien es el LSP, ver abajo)
+      tombi # formatter de TOML (tambien es el LSP, ver abajo)
 
       # linters
       selene # lua linter
@@ -143,7 +143,7 @@ inputs:
       vscode-langservers-extracted # bundle: html, cssls, jsonls, eslint
       gopls
       yaml-language-server
-      # taplo ya está arriba en formatters, el mismo binario hace de LSP
+      # tombi ya está arriba en formatters, el mismo binario hace de LSP
       dockerfile-language-server # Dockerfile
       tinymist # Typst
       marksman # Markdown (links entre archivos, headings, referencias)

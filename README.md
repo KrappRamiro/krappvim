@@ -69,7 +69,7 @@ The startup dashboard is configurable from Nix with `settings.dashboard`: see th
 | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Ready-made snippets for many languages, served by blink.cmp's `snippets` source |
 | [crates.nvim](https://github.com/saecki/crates.nvim) | `Cargo.toml` helper: crate name, version, and feature completion, outdated-version hints, and code actions (in-process LSP) |
 | [rustaceanvim](https://github.com/mrcjkb/rustaceanvim) | Runs rust-analyzer and adds `:RustLsp`: expand macros, open docs.rs, explain errors, run tests. Rust-only keymaps live under `<leader>r` |
-| [SchemaStore.nvim](https://github.com/b0o/SchemaStore.nvim) | Schema catalog for `jsonls`, `yamlls`, and `taplo` (`package.json`, GitHub workflows, `Cargo.toml`, etc.) |
+| [SchemaStore.nvim](https://github.com/b0o/SchemaStore.nvim) | Schema catalog for `jsonls` and `yamlls` (`package.json`, GitHub workflows, etc.) |
 
 ### Formatting & Linting
 
@@ -160,7 +160,7 @@ Managed via `nvim-lspconfig`, binaries provided by Nix.
 | `gopls` | Go |
 | `yamlls` | YAML (schemas from SchemaStore.nvim) |
 | `jsonls` | JSON / JSONC (schemas from SchemaStore.nvim) |
-| `taplo` | TOML (schemas from SchemaStore.nvim, see the catalog workaround in `lsp.lua`) |
+| `tombi` | TOML (also the formatter; fetches the SchemaStore catalog itself) |
 | `dockerls` | Dockerfile |
 | `tinymist` | Typst |
 | `marksman` | Markdown |

@@ -208,7 +208,7 @@ return {
    },
 
    {
-      -- catálogo de schemas para jsonls, yamlls y taplo (ver sus before_init).
+      -- catálogo de schemas para jsonls y yamlls (ver sus before_init).
       -- No tiene setup: solo hace falta que esté cargado cuando lo piden.
       "SchemaStore.nvim",
       auto_enable = true,
@@ -428,53 +428,14 @@ return {
       },
    },
    {
-      -- taplo: LSP de TOML. Con los schemas de SchemaStore autocompleta las
-      -- claves de Cargo.toml, pyproject.toml, rust-analyzer.toml, etc.
+      -- tombi: LSP de TOML. Baja el catálogo de SchemaStore solo, así que
+      -- autocompleta y valida Cargo.toml, pyproject.toml, etc. sin config extra.
       -- Las versiones y features de crates las completa crates.nvim (crates.lua).
-      "taplo",
+      -- Reemplaza a taplo: 0.10 no resuelve los `$ref` externos del schema de
+      -- Cargo (marcaba como error cualquier clave de `[lints.rust]`).
+      "tombi",
       lsp = {
          filetypes = { "toml" },
-         -- taplo por default baja el catálogo de SchemaStore.org, pero SchemaStore
-         -- cambió el formato y taplo 0.9/0.10 ya no lo puede leer
-         -- ("data did not match any variant of untagged enum SchemaCatalog",
-         -- https://github.com/tamasfe/taplo/issues/799). Sin catálogo no hay
-         -- schema para Cargo.toml y por eso solo completaba palabras del buffer.
-         --
-         -- Workaround: apagamos el catálogo y le pasamos las asociaciones
-         -- archivo -> schema armadas desde SchemaStore.nvim (que nix ya empaqueta).
-         -- taplo matchea con regex, así que traducimos los globs de `fileMatch`.
-         before_init = function(_, config)
-            ---@param glob string ej: "Cargo.toml", "**/.cargo/config.toml", "*.cv.toml"
-            local function glob_to_regex(glob)
-               local body = glob:gsub("^%*%*/", "")
-               body = body:gsub("[%.%+%(%)%|%^%$%{%}%[%]\\%?]", "\\%0")
-               body = body:gsub("%*%*/", "\0"):gsub("%*", "[^/]*"):gsub("%z", "(.*/)?")
-               -- "/" adelante: matchea el nombre completo del archivo en cualquier carpeta
-               return "/" .. body .. "$"
-            end
-
-            local associations = {}
-            for _, schema in ipairs(require("schemastore").json.schemas()) do
-               for _, glob in ipairs(schema.fileMatch or {}) do
-                  if glob:match("%.toml$") then
-                     associations[glob_to_regex(glob)] = schema.url
-                  end
-               end
-            end
-
-            config.settings.evenBetterToml =
-               vim.tbl_deep_extend("force", config.settings.evenBetterToml or {}, {
-                  schema = {
-                     catalogs = {},
-                     associations = associations,
-                  },
-               })
-         end,
-         settings = {
-            -- "evenBetterToml" es la sección de config que lee taplo
-            -- (nombre heredado de la extensión de VS Code)
-            evenBetterToml = {},
-         },
       },
    },
    {
